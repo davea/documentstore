@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "query_parameters",
     "mathfilters",
     "imagekit",
@@ -90,8 +91,6 @@ LANGUAGE_CODE = "en-gb"
 TIME_ZONE = "Europe/London"
 
 USE_I18N = False
-
-USE_L10N = False
 
 USE_TZ = True
 

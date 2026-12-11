@@ -1,0 +1,35 @@
+[project]
+name = "documentstore"
+version = "0.1.0"
+description = "A bunch of scripts for managing documents, primarily those imported from a scanner."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.5.1",
+    "django>=6,<7",
+    "django-imagekit>=6.1.1",
+    "django-mathfilters>=1.0.0",
+    "django-q2>=1.11.1",
+    "django-query-parameters>=0.2.3",
+    "doxieapi>=0.1.2",
+    "dropbox>=12.2.5",
+    "gunicorn>=27.0.1",
+    "pillow>=13.0.0",
+    "psycopg2-binary>=2.9.13",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "honcho>=2.0.0",
+    "ipython>=9.19.1",
+    "jsmin>=3.0.1",
+    "pudb>=2026.1",
+    "pylint>=4.2.0",
+    "pytest>=9.2.0",
+]

@@ -1,20 +1,19 @@
 run:
-	pipenv run honcho start
+	uv run honcho start
 
 clean:
-	pipenv --rm
+	rm -rf .venv
 
-clean_pipfile:
-	rm Pipfile.lock
+install:
+	uv sync
 
-update_pipfile: clean clean_pipfile pipenv
-
-pipenv:
-	pipenv install
-	pipenv install -d
+update:
+	uv lock --upgrade
+	uv sync
 
 requirements:
-	pipenv run pipenv_to_requirements -f
+	uv export --no-dev --no-emit-project -o requirements.txt
+	uv export --only-dev --no-emit-project -o requirements-dev.txt
 
 db:
 	dropdb documentstore || true

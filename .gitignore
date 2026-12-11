@@ -2,6 +2,7 @@ __pycache__
 *.pyc
 conf/config.yml
 
+.venv
 .vscode
 Procfile
 Makefile

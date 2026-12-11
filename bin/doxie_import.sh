@@ -8,4 +8,4 @@ export PATH=/bin:/usr/bin:/usr/local/bin
 set -e
 cd "$(dirname "$0")/.."
 
-pipenv run python manage.py doxie_import $1
+uv run --no-sync python manage.py doxie_import $1
