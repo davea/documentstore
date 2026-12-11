@@ -31,7 +31,9 @@
     - "{{ documentstore.static_root }}"
 
 - name: Fetch code from github
+  become: true
   become_user: "{{ documentstore.user }}"
+  become_method: su
   git:
     repo: https://github.com/davea/documentstore.git
     dest: "/home/{{ documentstore.user }}/documentstore"
@@ -45,7 +47,9 @@
   register: reporesult
 
 - name: Set up documentstore virtualenv
+  become: true
   become_user: "{{ documentstore.user }}"
+  become_method: su
   command: uv sync --locked --no-dev
   args:
     chdir: "/home/{{ documentstore.user }}/documentstore"
