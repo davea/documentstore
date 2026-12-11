@@ -1,15 +1,6 @@
-- name: restart gunicorn
-  supervisorctl: name=gunicorn state=restarted
-
-- name: restart djangoq
-  supervisorctl: name=djangoq state=restarted
-
-- name: restart nginx
-  service: name=nginx state=restarted
-
 - name: manage.py collectstatic
   become_user: "{{ documentstore.user }}"
-  shell: pipenv run python manage.py collectstatic --noinput
+  command: "/home/{{ documentstore.user }}/documentstore/.venv/bin/python manage.py collectstatic --noinput"
   args:
     chdir: "/home/{{ documentstore.user }}/documentstore"
   environment:
@@ -19,7 +10,7 @@
 
 - name: manage.py migrate
   become_user: "{{ documentstore.user }}"
-  shell: pipenv run python manage.py migrate
+  command: "/home/{{ documentstore.user }}/documentstore/.venv/bin/python manage.py migrate"
   args:
     chdir: "/home/{{ documentstore.user }}/documentstore"
   environment:
@@ -28,3 +19,12 @@
     LC_ALL: en_GB.UTF-8
   register: migrate_result
   changed_when: "'No migrations to apply.' not in migrate_result.stdout"
+
+- name: restart gunicorn
+  supervisorctl: name=gunicorn state=restarted
+
+- name: restart djangoq
+  supervisorctl: name=djangoq state=restarted
+
+- name: restart nginx
+  service: name=nginx state=restarted

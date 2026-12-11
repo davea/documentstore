@@ -11,30 +11,24 @@
     state: present
     name:
       - git
-      - python311
-      - py311-setuptools
-      - py311-pip
+      - python312
+      - uv
       - nginx
       # build deps for pillow
       - lzlib
       - jpeg-turbo
       # build deps for psycopg2
-      - postgresql14-client
-
-- name: Install pipenv
-  pip:
-    name: pipenv
-    executable: "/usr/local/bin/pip-3.11"
-    state: present
+      - postgresql18-client
 
 - name: Create directory structure
   file:
-    path:
-      - "/home/{{ documentstore.user }}/documentstore"
-      - "{{ documentstore.static_root }}"
+    path: "{{ item }}"
     state: directory
     owner: "{{ documentstore.user }}"
     group: "{{ documentstore.group }}"
+  loop:
+    - "/home/{{ documentstore.user }}/documentstore"
+    - "{{ documentstore.static_root }}"
 
 - name: Fetch code from github
   become_user: "{{ documentstore.user }}"
@@ -50,16 +44,25 @@
     - restart djangoq
   register: reporesult
 
-- name: Set up documentstore pipenv
+- name: Set up documentstore virtualenv
   become_user: "{{ documentstore.user }}"
-  shell: pipenv sync
+  command: uv sync --locked --no-dev
   args:
     chdir: "/home/{{ documentstore.user }}/documentstore"
   environment:
     PATH: /sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
     LANG: en_GB.UTF-8
     LC_ALL: en_GB.UTF-8
-  when: reporesult.changed
+    UV_PYTHON: /usr/local/bin/python3.12
+    UV_PYTHON_DOWNLOADS: never
+  register: uvsyncresult
+  changed_when: >-
+    'Installed' in uvsyncresult.stderr
+    or 'Uninstalled' in uvsyncresult.stderr
+    or 'Creating virtual environment' in uvsyncresult.stderr
+  notify:
+    - restart gunicorn
+    - restart djangoq
 
 - template:
     src: doxieapi.ini.j2

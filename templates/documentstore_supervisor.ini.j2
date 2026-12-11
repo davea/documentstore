@@ -1,59 +1,59 @@
 [program:gunicorn]
-command=/usr/local/bin/pipenv run gunicorn -w 2 -b 127.0.0.1:8000 documentstore.wsgi
+command=/home/{{ documentstore.user }}/documentstore/.venv/bin/gunicorn -w 2 -b 127.0.0.1:8000 documentstore.wsgi
 directory=/home/{{ documentstore.user }}/documentstore
 user={{ documentstore.user }}
 autostart=true
 autorestart=true
 startsecs=5
 startretries=1000
-environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ homesense_user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
+environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ documentstore.user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
 stderr_logfile=/var/log/supervisor/gunicorn.err
 stdout_logfile=/var/log/supervisor/gunicorn.log
 
 [program:djangoq]
-command=/usr/local/bin/pipenv run python manage.py qcluster
+command=/home/{{ documentstore.user }}/documentstore/.venv/bin/python manage.py qcluster
 directory=/home/{{ documentstore.user }}/documentstore
 user={{ documentstore.user }}
 autostart=true
 autorestart=true
 startsecs=5
 startretries=1000
-environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ homesense_user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
+environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ documentstore.user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
 stderr_logfile=/var/log/supervisor/djangoq.err
 stdout_logfile=/var/log/supervisor/djangoq.log
 
 [program:doxie_import]
-command=/usr/local/bin/pipenv run python manage.py doxie_import {{ documentstore.doxie.import_user }}
+command=/home/{{ documentstore.user }}/documentstore/.venv/bin/python manage.py doxie_import {{ documentstore.doxie.import_user }}
 directory=/home/{{ documentstore.user }}/documentstore
 user={{ documentstore.user }}
 autostart=false
 autorestart=false
 startsecs=0
 startretries=2
-environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ homesense_user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
+environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ documentstore.user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
 stderr_logfile=/var/log/supervisor/doxie_import.err
 stdout_logfile=/var/log/supervisor/doxie_import.log
 
 [program:ocr_queue_jobs]
-command=/usr/local/bin/pipenv run python manage.py ocr_queue_jobs
+command=/home/{{ documentstore.user }}/documentstore/.venv/bin/python manage.py ocr_queue_jobs
 directory=/home/{{ documentstore.user }}/documentstore
 user={{ documentstore.user }}
 autostart=false
 autorestart=false
 startsecs=0
 startretries=2
-environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ homesense_user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
+environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ documentstore.user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
 stderr_logfile=/var/log/supervisor/ocr_queue_jobs.err
 stdout_logfile=/var/log/supervisor/ocr_queue_jobs.log
 
 [program:ocr_fetch_results]
-command=/usr/local/bin/pipenv run python manage.py ocr_fetch_results
+command=/home/{{ documentstore.user }}/documentstore/.venv/bin/python manage.py ocr_fetch_results
 directory=/home/{{ documentstore.user }}/documentstore
 user={{ documentstore.user }}
 autostart=false
 autorestart=false
 startsecs=0
 startretries=2
-environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ homesense_user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
+environment=PATH="/usr/bin:/usr/local/bin",LC_ALL="en_GB.UTF-8",LANG="en_GB.UTF-8",HOME="/home/{{ documentstore.user }}",USER="{{ documentstore.user }}",DJANGO_SETTINGS_MODULE=documentstore.settings.production
 stderr_logfile=/var/log/supervisor/ocr_fetch_results.err
 stdout_logfile=/var/log/supervisor/ocr_fetch_results.log
